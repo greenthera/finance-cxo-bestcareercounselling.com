@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1B33">
+<meta name="robots" content="noindex">
+<title>Thank You | PGDM + SAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+<!-- Meta Pixel / Google tag: paste the same tracking snippet as index.html here -->
+</head>
+<body class="ty-body">
+
+<main class="ty">
+  <div class="ty-card">
+    <div class="ty-check" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h1 id="tyTitle">Thank you!</h1>
+    <p class="ty-lead">Your enquiry for the <strong>PGDM + SAP</strong> programme has been received.</p>
+    <p class="ty-text">WhatsApp has opened in a new tab so you can send us your details and get the programme information. If it didn’t open, tap the button below.</p>
+
+    <a class="ty-wa" id="tyWa" href="https://wa.me/918758175187?text=Hi%2C%20I%20want%20details%20about%20the%20PGDM%20%2B%20SAP%20programme." target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.8-5.8C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>
+      Continue on WhatsApp
+    </a>
+
+    <ul class="ty-points">
+      <li>2 years full time PGDM + SAP</li>
+      <li>Official SAP certification, Global Recognition (Germany)</li>
+      <li>100% scholarship for top 10 CAT / XAT / NMAT achievers</li>
+    </ul>
+
+    <a class="ty-back" href="index.html">Back to programme details</a>
+  </div>
+</main>
+
+<script>
+  (function () {
+    var data = null;
+    try { data = JSON.parse(sessionStorage.getItem("enquiry") || "null"); } catch (e) {}
+    if (!data) return;
+    if (data.first) {
+      document.getElementById("tyTitle").textContent = "Thank you, " + data.first + "!";
+    }
+    if (data.waText) {
+      document.getElementById("tyWa").href =
+        "https://wa.me/918758175187?text=" + encodeURIComponent(data.waText);
+    }
+  })();
+</script>
+</body>
+</html>
