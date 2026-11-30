@@ -39,7 +39,7 @@ function waLink(text) {
 
 /* ---------- Floating WhatsApp ---------- */
 const waFloat = document.getElementById("waFloat");
-waFloat.href = waLink("Hi, I want details about the PGDM + SAP programme.");
+waFloat.href = waLink("Hi, I want details about the Finance CXO, PGDM + SAP programme.");
 waFloat.hidden = false;
 waFloat.addEventListener("click", () => { if (typeof fbq === "function") fbq("track", "Contact"); });
 
@@ -125,7 +125,7 @@ form.addEventListener("submit", async (e) => {
     consent: "Agreed to T&C and marketing contact on " + new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST"
   };
   const waText =
-    "Hi, I want details about the PGDM + SAP programme.\n" +
+    "Hi, I want details about the Finance CXO, PGDM + SAP programme.\n" +
     "Name: " + lead.name + "\n" +
     "Mobile: " + lead.mobile + "\n" +
     "Email: " + lead.email + "\n" +
