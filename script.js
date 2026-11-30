@@ -186,15 +186,17 @@ window.addEventListener("pageshow", (e) => {
 const sticky = document.getElementById("stickyCta");
 const hero   = document.querySelector(".hero");
 const enq    = document.getElementById("enquire");
-let heroOut = false, enqIn = false;
+let heroOut = false, enqIn = false, footIn = false;
 const upd = () => {
-  const on = heroOut && !enqIn;
+  const on = heroOut && !enqIn && !footIn;
   sticky.classList.toggle("on", on);
   document.body.classList.toggle("sticky-on", on);
 };
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(([e]) => { enqIn = e.isIntersecting; upd(); }, { threshold: .15 }).observe(enq);
+  // hide the sticky bar over the footer so it never covers footer text
+  new IntersectionObserver(([e]) => { footIn = e.isIntersecting; upd(); }).observe(document.querySelector("footer"));
 }
 
 /* ---------- Focus first field when jumping to the form ---------- */

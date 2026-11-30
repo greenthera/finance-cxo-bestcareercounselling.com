@@ -388,7 +388,7 @@ form .btn[disabled] { opacity: .7; cursor: wait; transform: none; }
 .wa-btn { display: block; margin-top: 10px; text-align: center; background: #25D366; color: #fff !important; font-weight: 800; padding: 13px 14px; border-radius: 10px; text-decoration: none; font-size: 15px; }
 
 /* ---------- Footer ---------- */
-footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px; padding: 36px 0 40px; }
+footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px; padding: 36px 0 28px; }
 .foot { display: grid; gap: 14px; }
 .foot-title { color: #fff; font-weight: 700; font-size: 15px; }
 .foot-brand { display: grid; gap: 8px; line-height: 1.5; }
@@ -401,8 +401,8 @@ footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px
 .disclaimer b { color: rgba(255, 255, 255, .6); }
 .copy { font-size: 11px; color: rgba(255, 255, 255, .4); }
 .foot-brand p { color: rgba(255, 255, 255, .7); }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 14px; }
-.credit { font-size: 12px; color: rgba(255, 255, 255, .55); }
+.foot-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 14px; }
+.credit { font-size: 11px; color: rgba(255, 255, 255, .5); }
 .credit a { font-weight: 700; }
 
 /* ---------- Floating WhatsApp + sticky CTA ---------- */
@@ -539,6 +539,20 @@ footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px
   }
 }
 
+/* Tablet: inclusion cards in 2 columns -> icon + logo on top, text full width below */
+@media (min-width: 641px) and (max-width: 960px) {
+  .inc {
+    display: grid; grid-template-columns: auto 1fr;
+    grid-template-areas: "icon logo" "text text";
+    align-items: center; row-gap: 14px; column-gap: 12px; padding: 20px;
+  }
+  .inc .ic-box { grid-area: icon; width: 44px; height: 44px; }
+  .inc .inc-logo { grid-area: logo; justify-self: end; margin: 0; width: 96px; height: 52px; }
+  .inc-text { grid-area: text; }
+  .inc h3 { font-size: 16px; line-height: 1.3; }
+  .inc p { font-size: 13.5px; }
+}
+
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
   .hero-badges { margin-bottom: 16px; gap: 8px; }
@@ -645,7 +659,6 @@ footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px
   .fsub { margin-bottom: 16px; }
 
   .sticky-cta { display: block; }
-  footer { padding-bottom: 110px; }
   .pioneer { flex-direction: column; gap: 14px; padding: 20px 18px; }
   .wa-float { right: 14px; padding: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   .wa-float-label { display: none; }
