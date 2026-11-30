@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 <!-- Meta Pixel / Google tag: paste your tracking snippet here before going live -->
 </head>
 <body>
@@ -426,13 +426,18 @@
         </select>
         <div class="err">Choose your degree.</div>
       </div>
+      <div class="field check-field">
+        <label class="check" for="consent">
+          <input id="consent" name="consent" type="checkbox" required>
+          <span>I agree to the T&amp;C and to be contacted by call, SMS, WhatsApp or email, including for marketing.</span>
+        </label>
+      </div>
 
       <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 
-      <button type="submit" class="btn" id="submitBtn">
+      <button type="submit" class="btn" id="submitBtn" disabled>
         <span class="spinner"></span><span class="label">Get Programme Details</span>
       </button>
-      <p class="consent">Your details are used only to respond to this enquiry.</p>
       <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -454,6 +459,6 @@
   <a href="#enquire" class="btn">Get PGDM + SAP Details</a>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

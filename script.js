@@ -9,7 +9,10 @@ const FORM_FIELDS = {
   email:         "entry.36885217",   // Email
   qualification: "entry.938079321",  // Graduation
   source:        "entry.1115791751", // Source
-  page:          "entry.1933392499"  // Page URL
+  page:          "entry.1933392499", // Page URL
+  // Optional: add a "Consent" short-answer question to the Google Form and
+  // paste its entry ID here (e.g. "entry.123456789") to record consent in the sheet.
+  consent:       ""
 };
 // WhatsApp number with country code, digits only
 const WHATSAPP_NUMBER = "918758175187";
@@ -47,21 +50,29 @@ const msg   = document.getElementById("formMsg");
 const phone = document.getElementById("whatsapp");
 const label = btn.querySelector(".label");
 const BTN_TEXT = label.textContent;
+const consent = document.getElementById("consent");
+let sending = false;
+
+// The button only works once the T&C box is ticked
+const syncButton = () => { if (!sending) btn.disabled = !consent.checked; };
+consent.addEventListener("change", syncButton);
+syncButton(); // also covers a browser that restores the tick on reload
 
 phone.addEventListener("input", () => { phone.value = phone.value.replace(/\D/g, "").slice(0, 10); });
 
 const checks = {
-  name:          v => v.trim().length >= 2,
-  whatsapp:      v => /^[6-9]\d{9}$/.test(v.trim()),
-  email:         v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
-  qualification: v => v !== ""
+  name:          el => el.value.trim().length >= 2,
+  whatsapp:      el => /^[6-9]\d{9}$/.test(el.value.trim()),
+  email:         el => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()),
+  qualification: el => el.value !== "",
+  consent:       el => el.checked
 };
 
 function validate() {
   let ok = true;
   for (const id in checks) {
     const input = document.getElementById(id);
-    const valid = checks[id](input.value);
+    const valid = checks[id](input);
     input.classList.toggle("bad", !valid);
     input.closest(".field").classList.toggle("show-err", !valid);
     if (!valid && ok) { input.focus(); ok = false; }
@@ -72,8 +83,9 @@ function validate() {
 // Clear an error as soon as the field becomes valid
 Object.keys(checks).forEach(id => {
   const input = document.getElementById(id);
-  input.addEventListener(input.tagName === "SELECT" ? "change" : "input", () => {
-    if (checks[id](input.value)) {
+  const evt = (input.tagName === "SELECT" || input.type === "checkbox") ? "change" : "input";
+  input.addEventListener(evt, () => {
+    if (checks[id](input)) {
       input.classList.remove("bad");
       input.closest(".field").classList.remove("show-err");
     }
@@ -90,12 +102,11 @@ function sendToGoogleForm(lead) {
   body.append(FORM_FIELDS.qualification, lead.qualification);
   body.append(FORM_FIELDS.source, lead.source);
   body.append(FORM_FIELDS.page, lead.page);
+  if (FORM_FIELDS.consent) body.append(FORM_FIELDS.consent, lead.consent);
   const request = fetch(GOOGLE_FORM_ACTION, { method: "POST", mode: "no-cors", body });
   const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 12000));
   return Promise.race([request, timeout]);
 }
-
-let sending = false;
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -110,7 +121,8 @@ form.addEventListener("submit", async (e) => {
     email: form.email.value.trim(),
     qualification: form.qualification.value,
     source: getSource(),
-    page: location.origin + location.pathname
+    page: location.origin + location.pathname,
+    consent: "Agreed to T&C and marketing contact on " + new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST"
   };
   const waText =
     "Hi, I want details about the PGDM + SAP programme.\n" +
@@ -154,8 +166,9 @@ form.addEventListener("submit", async (e) => {
     sending = false;
     msg.className = "form-msg fail";
     msg.textContent = "We couldn't send your details. Check your internet connection and tap the button again.";
-    btn.disabled = false; btn.classList.remove("loading");
+    btn.classList.remove("loading");
     label.textContent = BTN_TEXT;
+    syncButton();
   }
 });
 
@@ -163,8 +176,9 @@ form.addEventListener("submit", async (e) => {
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) {
     sending = false;
-    btn.disabled = false; btn.classList.remove("loading");
+    btn.classList.remove("loading");
     label.textContent = BTN_TEXT;
+    syncButton();
   }
 });
 
