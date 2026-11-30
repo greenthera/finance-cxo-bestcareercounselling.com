@@ -520,9 +520,16 @@ footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px
   .elig-key { width: 56px; height: 56px; margin: 0; grid-row: span 2; }
   /* pathway becomes a vertical timeline */
   .journey { grid-template-columns: 1fr; gap: 22px; }
-  .journey::before { top: 10px; bottom: 10px; left: 32px; right: auto; width: 4px; height: auto; }
+  .journey::before { display: none; }
+  .stage:not(:last-child)::before {
+    content: ""; position: absolute; left: 32px; top: 68px; bottom: -22px; width: 4px;
+    background: rgba(245, 201, 106, .4); border-radius: 2px;
+  }
   .stage { flex-direction: row; align-items: flex-start; text-align: left; gap: 22px; }
-  .stage:not(:last-child)::after { top: auto; bottom: -19px; right: auto; left: 27px; transform: rotate(135deg); }
+  .stage:not(:last-child)::after {
+    top: auto; right: auto; bottom: -11px; left: 27px; width: 0; height: 0; transform: none; z-index: 2;
+    border: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--gold-2);
+  }
   .stage-card { margin-top: 0; }
   .stage-card::before { top: 26px; left: -7px; transform: rotate(45deg); }
   .hero-grid, .reg-grid, .fee-grid { grid-template-columns: 1fr; }
@@ -566,10 +573,10 @@ footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px
   .elig-title, .sub-title-center { font-size: 22px; }
   .elig-item { padding: 16px; }
   .journey { gap: 16px; }
-  .journey::before { left: 25px; }
+  .stage:not(:last-child)::before { left: 25px; top: 54px; bottom: -16px; }
   .stage { gap: 16px; }
   .stage-node { width: 54px; height: 54px; font-size: 16px; box-shadow: 0 0 0 6px var(--navy), 0 0 0 8px rgba(245, 201, 106, .4); }
-  .stage:not(:last-child)::after { left: 20px; bottom: -16px; }
+  .stage:not(:last-child)::after { left: 21px; bottom: -8px; border-left-width: 6px; border-right-width: 6px; border-top-width: 8px; }
   .stage-card { padding: 18px 16px; }
   .stage-card::before { top: 19px; }
   .stage-card h3 { font-size: 16px; }
