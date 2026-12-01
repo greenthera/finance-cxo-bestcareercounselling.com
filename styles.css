@@ -164,6 +164,22 @@ section { padding: 88px 0; }
 .big4 span { display: inline-flex; align-items: center; justify-content: center; height: 46px; min-width: 92px; padding: 8px 14px; border-radius: 10px; }
 .big4 img { max-height: 28px; max-width: 96px; width: auto; height: auto; }
 
+/* ---------- Big 4 section ---------- */
+.hero .sub { margin-bottom: 30px; }
+.big4-sec { padding: 64px 0 24px; }
+.big4-sec .head { margin-bottom: 30px; }
+.big4-sec h2 { font-size: clamp(24px, 3vw, 32px); }
+.big4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 920px; margin: 0 auto; }
+.big4-grid li {
+  height: 110px; padding: 22px 26px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 12px 30px -22px rgba(11, 27, 51, .5);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.big4-grid li:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: var(--shadow); }
+.big4-grid img { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+
 /* ---------- Certification logos ---------- */
 .inc-title { font-size: 19px; margin-bottom: 16px; }
 .inc-logo {
@@ -562,6 +578,10 @@ footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
+  .big4-sec { padding: 40px 0 8px; }
+  .big4-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .big4-grid li { height: 84px; padding: 16px; }
+  .big4-grid img { max-height: 42px; }
   .hero-badges { margin-bottom: 16px; gap: 8px; }
   .dubai-badge { font-size: 12px; padding: 6px 12px; }
   .big4 span { height: 40px; min-width: 0; flex: 1 1 calc(50% - 8px); }
@@ -682,7 +702,7 @@ footer { background: var(--ink); color: rgba(255, 255, 255, .6); font-size: 13px
   .glance-fee b { font-size: 24px; }
 }
 @media (hover: none) {
-  .btn:hover, .card:hover, .inc:hover, .stage-card:hover, .step:hover, .ctc:hover, .recruiters li:hover { transform: none; }
+  .btn:hover, .card:hover, .big4-grid li:hover, .inc:hover, .stage-card:hover, .step:hover, .ctc:hover, .recruiters li:hover { transform: none; }
   .gallery figure:hover img { transform: none; }
 }
 
