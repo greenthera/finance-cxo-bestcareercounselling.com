@@ -164,6 +164,9 @@ section { padding: 88px 0; }
 .big4 span { display: inline-flex; align-items: center; justify-content: center; height: 46px; min-width: 92px; padding: 8px 14px; border-radius: 10px; }
 .big4 img { max-height: 28px; max-width: 96px; width: auto; height: auto; }
 
+/* Dubai tour follows the white overview section: avoid a double gap */
+section.dubai { padding-top: 0; }
+
 /* ---------- Big 4 section ---------- */
 .hero .sub { margin-bottom: 30px; }
 .big4-sec { padding: 64px 0 24px; }
