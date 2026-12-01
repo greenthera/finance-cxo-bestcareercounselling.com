@@ -167,6 +167,9 @@ section { padding: 88px 0; }
 /* Dubai tour follows the white overview section: avoid a double gap */
 section.dubai { padding-top: 0; }
 
+/* Keep "Careers in Big 4" together on one line in the hero heading */
+.hero h1 .gold { white-space: nowrap; }
+
 /* ---------- Big 4 section ---------- */
 .hero .sub { margin-bottom: 30px; }
 .big4-sec { padding: 64px 0 24px; }
