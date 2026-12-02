@@ -10,9 +10,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=4">
-<!-- Meta Pixel / Google tag: paste the same tracking snippet as index.html here -->
+<!-- Google Tag Manager (deferred: loads after app start + page load) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  window.__startAnalytics = function () {
+    window.__startAnalytics = function () {};
+    function loadGTM() {
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KFNZCKML';
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGTM, { timeout: 3000 });
+      else setTimeout(loadGTM, 1500);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule);
+  };
+</script>
+<!-- End Google Tag Manager -->
 </head>
 <body class="ty-body">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFNZCKML"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <main class="ty">
   <div class="ty-card">
@@ -39,10 +64,20 @@
 </main>
 
 <script>
+  // Start analytics (GTM loads after page load, as on the main site)
+  if (window.__startAnalytics) window.__startAnalytics();
+
   (function () {
     var data = null;
     try { data = JSON.parse(sessionStorage.getItem("enquiry") || "null"); } catch (e) {}
     if (!data) return;
+    // Lead conversion for GTM: once per enquiry (reloading this page won't count again)
+    try {
+      if (!sessionStorage.getItem("enquiry_tracked")) {
+        window.dataLayer.push({ event: "generate_lead", form_name: "pgdm_sap_enquiry", programme: "PGDM + SAP" });
+        sessionStorage.setItem("enquiry_tracked", "1");
+      }
+    } catch (e) {}
     if (data.first) {
       document.getElementById("tyTitle").textContent = "Thank you, " + data.first + "!";
     }

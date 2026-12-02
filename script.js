@@ -1,3 +1,6 @@
+// Start analytics (GTM loads after page load, as on the main site)
+if (window.__startAnalytics) window.__startAnalytics();
+
 /* ============================================================
    SETTINGS
    ============================================================ */
@@ -41,7 +44,11 @@ function waLink(text) {
 const waFloat = document.getElementById("waFloat");
 waFloat.href = waLink("Hi, I want details about the Finance CXO, PGDM + SAP programme.");
 waFloat.hidden = false;
-waFloat.addEventListener("click", () => { if (typeof fbq === "function") fbq("track", "Contact"); });
+waFloat.addEventListener("click", () => {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "whatsapp_click", click_location: "floating_button" });
+  if (typeof fbq === "function") fbq("track", "Contact");
+});
 
 /* ---------- Enquiry form ---------- */
 const form  = document.getElementById("enqForm");
@@ -152,10 +159,11 @@ form.addEventListener("submit", async (e) => {
     // Details for the thank-you page
     try {
       sessionStorage.setItem("enquiry", JSON.stringify({ first: lead.name.split(" ")[0], waText }));
+      sessionStorage.removeItem("enquiry_tracked");
     } catch (_) {}
 
     if (typeof fbq === "function") fbq("track", "Lead", { content_name: "PGDM + SAP" });
-    if (typeof gtag === "function") gtag("event", "generate_lead");
+    // GTM lead conversion fires on the thank-you page (generate_lead)
 
     if (waWin && !waWin.closed) {
       waWin.location.href = waLink(waText);
